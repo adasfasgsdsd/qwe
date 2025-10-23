@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeMaster - Онлайн курсы по программированию</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #e63946;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Courses Section */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            font-size: 2.2rem;
+            color: var(--dark);
+        }
+        
+        .admin-panel {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .admin-panel h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .course-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .course-img {
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .course-content {
+            padding: 1.5rem;
+        }
+        
+        .course-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .course-description {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .course-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .course-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            padding: 2rem 0;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .dashboard-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .dashboard-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .my-courses {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .user-menu {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .course-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">CodeMaster</a>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link" data-page="home">Главная</a></li>
+                    <li><a href="#" class="nav-link" data-page="courses">Курсы</a></li>
+                    <li><a href="#" class="nav-link" data-page="dashboard">Личный кабинет</a></li>
+                </ul>
+                <div class="user-menu" id="userMenu">
+                    <!-- Будет заполнено JavaScript -->
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Home Page -->
+        <section id="homePage" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <h1>Стань востребованным программистом</h1>
+                    <p>Освойте программирование с нуля или повысьте свой уровень с помощью наших практических курсов от ведущих экспертов индустрии.</p>
+                    <button class="btn btn-primary" onclick="showPage('courses')">Начать обучение</button>
+                </div>
+            </section>
+
+            <!-- Courses Section -->
+            <section id="courses">
+                <div class="container">
+                    <h2 class="section-title">Популярные курсы</h2>
+                    <div class="courses-grid" id="featuredCoursesContainer">
+                        <!-- Featured courses will be loaded here -->
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Courses Page -->
+        <section id="coursesPage" class="page">
+            <div class="container">
+                <h2 class="section-title">Все курсы</h2>
+                
+                <!-- Admin Panel (visible only for admin) -->
+                <div class="admin-panel" id="adminPanel" style="display: none;">
+                    <h3>Панель администратора</h3>
+                    <button class="btn btn-primary" onclick="showModal('addCourseModal')">Добавить курс</button>
+                </div>
+                
+                <div class="courses-grid" id="coursesContainer">
+                    <!-- Courses will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboardPage" class="page">
+            <div class="container">
+                <h2 class="section-title">Личный кабинет</h2>
+                
+                <div class="dashboard">
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3>Мои курсы</h3>
+                            <div class="number" id="myCoursesCount">0</div>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Пройдено уроков</h3>
+                            <div class="number" id="completedLessons">0</div>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Потрачено</h3>
+                            <div class="number" id="totalSpent">0 руб.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="my-courses">
+                        <h3>Мои курсы</h3>
+                        <div id="myCoursesContainer">
+                            <!-- User's courses will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CodeMaster</h3>
+                    <p>Онлайн-платформа для обучения программированию. Мы помогаем людям освоить IT-профессии с нуля.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Курсы</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Python</a></li>
+                        <li><a href="#">JavaScript</a></li>
+                        <li><a href="#">Java</a></li>
+                        <li><a href="#">Веб-разработка</a></li>
+                        <li><a href="#">Data Science</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Поддержка</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Помощь</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Условия использования</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 CodeMaster. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Вход в аккаунт</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Войти</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Нет аккаунта? <a href="#" onclick="closeModal('loginModal'); showModal('registerModal');" style="color: var(--primary);">Зарегистрироваться</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Имя</label>
+                    <input type="text" id="registerName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Пароль</label>
+                    <input type="password" id="registerPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Подтвердите пароль</label>
+                    <input type="password" id="registerConfirmPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Course Modal -->
+    <div class="modal" id="addCourseModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('addCourseModal')">&times;</span>
+            <h2>Добавить курс</h2>
+            <form id="addCourseForm">
+                <div class="form-group">
+                    <label for="courseTitle">Название курса</label>
+                    <input type="text" id="courseTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="courseDescription">Описание</label>
+                    <textarea id="courseDescription" class="form-control" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="coursePrice">Цена (руб)</label>
+                        <input type="number" id="coursePrice" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseDuration">Длительность (часов)</label>
+                        <input type="number" id="courseDuration" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="courseImage">Тема изображения</label>
+                    <input type="text" id="courseImage" class="form-control" placeholder="Python, JavaScript, Web Dev..." required>
+                </div>
+                <div class="form-group">
+                    <label for="courseCategory">Категория</label>
+                    <input type="text" id="courseCategory" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Добавить курс</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Course Modal -->
+    <div class="modal" id="editCourseModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('editCourseModal')">&times;</span>
+            <h2>Редактировать курс</h2>
+            <form id="editCourseForm">
+                <input type="hidden" id="editCourseId">
+                <div class="form-group">
+                    <label for="editCourseTitle">Название курса</label>
+                    <input type="text" id="editCourseTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editCourseDescription">Описание</label>
+                    <textarea id="editCourseDescription" class="form-control" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editCoursePrice">Цена (руб)</label>
+                        <input type="number" id="editCoursePrice" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCourseDuration">Длительность (часов)</label>
+                        <input type="number" id="editCourseDuration" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editCourseImage">Тема изображения</label>
+                    <input type="text" id="editCourseImage" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editCourseCategory">Категория</label>
+                    <input type="text" id="editCourseCategory" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                    <button type="button" class="btn btn-danger" onclick="deleteCourse()">Удалить курс</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Database Simulation using localStorage
+        const DB = {
+            // Initialize database with sample data
+            init: function() {
+                if (!localStorage.getItem('codemaster_users')) {
+                    localStorage.setItem('codemaster_users', JSON.stringify([]));
+                }
+                
+                if (!localStorage.getItem('codemaster_courses')) {
+                    const sampleCourses = [
+                        {
+                            id: 1,
+                            title: "Python для начинающих",
+                            description: "Изучите основы Python и создайте свои первые приложения. Этот курс подойдет для тех, кто только начинает свой путь в программировании.",
+                            price: 9900,
+                            duration: 40,
+                            image: "Python",
+                            category: "Python",
+                            students: 124,
+                            rating: 4.8,
+                            createdBy: "admin"
+                        },
+                        {
+                            id: 2,
+                            title: "JavaScript полный курс",
+                            description: "Освойте JavaScript от основ до продвинутых концепций. Научитесь создавать интерактивные веб-приложения.",
+                            price: 12900,
+                            duration: 60,
+                            image: "JavaScript",
+                            category: "JavaScript",
+                            students: 89,
+                            rating: 4.7,
+                            createdBy: "admin"
+                        },
+                        {
+                            id: 3,
+                            title: "Веб-разработка с нуля",
+                            description: "Научитесь создавать современные веб-сайты и приложения. HTML, CSS, JavaScript и многое другое.",
+                            price: 15900,
+                            duration: 80,
+                            image: "Web Dev",
+                            category: "Web Development",
+                            students: 156,
+                            rating: 4.9,
+                            createdBy: "admin"
+                        }
+                    ];
+                    localStorage.setItem('codemaster_courses', JSON.stringify(sampleCourses));
+                }
+                
+                if (!localStorage.getItem('codemaster_purchases')) {
+                    localStorage.setItem('codemaster_purchases', JSON.stringify([]));
+                }
+                
+                // Create admin user if not exists
+                const users = this.getUsers();
+                if (!users.find(u => u.email === 'admin@codemaster.ru')) {
+                    users.push({
+                        id: this.generateId(),
+                        name: 'Администратор',
+                        email: 'admin@codemaster.ru',
+                        password: 'admin123',
+                        role: 'admin',
+                        joined: new Date().toISOString()
+                    });
+                    localStorage.setItem('codemaster_users', JSON.stringify(users));
+                }
+            },
+            
+            // Generate unique ID
+            generateId: function() {
+                return Date.now().toString(36) + Math.random().toString(36).substr(2);
+            },
+            
+            // User methods
+            getUsers: function() {
+                return JSON.parse(localStorage.getItem('codemaster_users') || '[]');
+            },
+            
+            saveUsers: function(users) {
+                localStorage.setItem('codemaster_users', JSON.stringify(users));
+            },
+            
+            addUser: function(user) {
+                const users = this.getUsers();
+                user.id = this.generateId();
+                user.role = 'user';
+                user.joined = new Date().toISOString();
+                users.push(user);
+                this.saveUsers(users);
+                return user;
+            },
+            
+            findUser: function(email, password) {
+                const users = this.getUsers();
+                return users.find(u => u.email === email && u.password === password);
+            },
+            
+            getCurrentUser: function() {
+                return JSON.parse(localStorage.getItem('codemaster_current_user') || 'null');
+            },
+            
+            setCurrentUser: function(user) {
+                if (user) {
+                    localStorage.setItem('codemaster_current_user', JSON.stringify(user));
+                } else {
+                    localStorage.removeItem('codemaster_current_user');
+                }
+            },
+            
+            // Course methods
+            getCourses: function() {
+                return JSON.parse(localStorage.getItem('codemaster_courses') || '[]');
+            },
+            
+            saveCourses: function(courses) {
+                localStorage.setItem('codemaster_courses', JSON.stringify(courses));
+            },
+            
+            addCourse: function(course) {
+                const courses = this.getCourses();
+                course.id = this.generateId();
+                course.students = 0;
+                course.rating = 0;
+                course.createdBy = this.getCurrentUser().email;
+                courses.push(course);
+                this.saveCourses(courses);
+                return course;
+            },
+            
+            updateCourse: function(updatedCourse) {
+                const courses = this.getCourses();
+                const index = courses.findIndex(c => c.id === updatedCourse.id);
+                if (index !== -1) {
+                    courses[index] = {...courses[index], ...updatedCourse};
+                    this.saveCourses(courses);
+                    return true;
+                }
+                return false;
+            },
+            
+            deleteCourse: function(courseId) {
+                const courses = this.getCourses();
+                const filtered = courses.filter(c => c.id !== courseId);
+                this.saveCourses(filtered);
+                return filtered.length !== courses.length;
+            },
+            
+            // Purchase methods
+            getPurchases: function() {
+                return JSON.parse(localStorage.getItem('codemaster_purchases') || '[]');
+            },
+            
+            savePurchases: function(purchases) {
+                localStorage.setItem('codemaster_purchases', JSON.stringify(purchases));
+            },
+            
+            addPurchase: function(purchase) {
+                const purchases = this.getPurchases();
+                purchase.id = this.generateId();
+                purchase.date = new Date().toISOString();
+                purchases.push(purchase);
+                this.savePurchases(purchases);
+                
+                // Update course students count
+                const courses = this.getCourses();
+                const courseIndex = courses.findIndex(c => c.id === purchase.courseId);
+                if (courseIndex !== -1) {
+                    courses[courseIndex].students++;
+                    this.saveCourses(courses);
+                }
+                
+                return purchase;
+            },
+            
+            getUserPurchases: function(userId) {
+                const purchases = this.getPurchases();
+                return purchases.filter(p => p.userId === userId);
+            }
+        };
+
+        // Application State
+        const App = {
+            currentPage: 'home',
+            currentUser: null,
+            
+            init: function() {
+                DB.init();
+                this.currentUser = DB.getCurrentUser();
+                this.renderUserMenu();
+                this.showPage('home');
+                this.setupEventListeners();
+                
+                // Load initial data
+                this.renderFeaturedCourses();
+                this.renderCourses();
+                
+                // If user is admin, show admin panel
+                if (this.currentUser && this.currentUser.role === 'admin') {
+                    document.getElementById('adminPanel').style.display = 'block';
+                }
+            },
+            
+            setupEventListeners: function() {
+                // Navigation
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.showPage(link.dataset.page);
+                    });
+                });
+                
+                // Forms
+                document.getElementById('loginForm').addEventListener('submit', (e) => this.handleLogin(e));
+                document.getElementById('registerForm').addEventListener('submit', (e) => this.handleRegister(e));
+                document.getElementById('addCourseForm').addEventListener('submit', (e) => this.handleAddCourse(e));
+                document.getElementById('editCourseForm').addEventListener('submit', (e) => this.handleEditCourse(e));
+            },
+            
+            showPage: function(pageName) {
+                // Hide all pages
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show selected page
+                document.getElementById(pageName + 'Page').classList.add('active');
+                this.currentPage = pageName;
+                
+                // Update navigation
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.page === pageName) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Load page-specific data
+                if (pageName === 'dashboard') {
+                    this.renderDashboard();
+                } else if (pageName === 'courses') {
+                    this.renderCourses();
+                }
+            },
+            
+            renderUserMenu: function() {
+                const userMenu = document.getElementById('userMenu');
+                
+                if (this.currentUser) {
+                    userMenu.innerHTML = `
+                        <div class="user-info">
+                            <div class="avatar">${this.currentUser.name.charAt(0).toUpperCase()}</div>
+                            <span>${this.currentUser.name}</span>
+                        </div>
+                        <button class="btn btn-outline" onclick="App.logout()">Выйти</button>
+                    `;
+                } else {
+                    userMenu.innerHTML = `
+                        <button class="btn btn-outline" onclick="showModal('loginModal')">Войти</button>
+                        <button class="btn btn-primary" onclick="showModal('registerModal')">Регистрация</button>
+                    `;
+                }
+            },
+            
+            renderFeaturedCourses: function() {
+                const container = document.getElementById('featuredCoursesContainer');
+                const courses = DB.getCourses().slice(0, 3); // Show first 3 courses as featured
+                
+                container.innerHTML = courses.map(course => `
+                    <div class="course-card">
+                        <div class="course-img">${course.image}</div>
+                        <div class="course-content">
+                            <h3 class="course-title">${course.title}</h3>
+                            <p class="course-description">${course.description}</p>
+                            <div class="course-meta">
+                                <span>${course.duration} часов</span>
+                                <span>${course.students} студентов</span>
+                            </div>
+                            <div class="course-price">${course.price.toLocaleString()} руб.</div>
+                            <button class="btn btn-primary" onclick="App.buyCourse('${course.id}')">Купить курс</button>
+                        </div>
+                    </div>
+                `).join('');
+            },
+            
+            renderCourses: function() {
+                const container = document.getElementById('coursesContainer');
+                const courses = DB.getCourses();
+                const currentUser = this.currentUser;
+                
+                container.innerHTML = courses.map(course => {
+                    const isPurchased = currentUser ? 
+                        DB.getUserPurchases(currentUser.id).some(p => p.courseId === course.id) : false;
+                    const isAdmin = currentUser && currentUser.role === 'admin';
+                    
+                    return `
+                        <div class="course-card">
+                            ${isPurchased ? '<div class="course-badge">Куплен</div>' : ''}
+                            <div class="course-img">${course.image}</div>
+                            <div class="course-content">
+                                <h3 class="course-title">${course.title}</h3>
+                                <p class="course-description">${course.description}</p>
+                                <div class="course-meta">
+                                    <span>${course.duration} часов</span>
+                                    <span>${course.students} студентов</span>
+                                    <span>★ ${course.rating}</span>
+                                </div>
+                                <div class="course-price">${course.price.toLocaleString()} руб.</div>
+                                <div class="course-actions">
+                                    ${isPurchased ? 
+                                        '<button class="btn btn-success" disabled>Доступно</button>' : 
+                                        `<button class="btn btn-primary" onclick="App.buyCourse('${course.id}')">Купить курс</button>`
+                                    }
+                                    ${isAdmin ? 
+                                        `<button class="btn btn-warning" onclick="App.editCourse('${course.id}')">Редактировать</button>` : 
+                                        ''
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            },
+            
+            renderDashboard: function() {
+                if (!this.currentUser) {
+                    showModal('loginModal');
+                    return;
+                }
+                
+                const purchases = DB.getUserPurchases(this.currentUser.id);
+                const courses = DB.getCourses();
+                
+                // Update stats
+                document.getElementById('myCoursesCount').textContent = purchases.length;
+                document.getElementById('completedLessons').textContent = purchases.reduce((sum, p) => sum + (p.completedLessons || 0), 0);
+                document.getElementById('totalSpent').textContent = purchases.reduce((sum, p) => {
+                    const course = courses.find(c => c.id === p.courseId);
+                    return sum + (course ? course.price : 0);
+                }, 0).toLocaleString() + ' руб.';
+                
+                // Render user's courses
+                const container = document.getElementById('myCoursesContainer');
+                if (purchases.length === 0) {
+                    container.innerHTML = '<p>У вас пока нет купленных курсов.</p>';
+                } else {
+                    container.innerHTML = purchases.map(purchase => {
+                        const course = courses.find(c => c.id === purchase.courseId);
+                        if (!course) return '';
+                        
+                        return `
+                            <div class="course-card" style="margin-bottom: 1rem;">
+                                <div class="course-img">${course.image}</div>
+                                <div class="course-content">
+                                    <h3 class="course-title">${course.title}</h3>
+                                    <p class="course-description">${course.description}</p>
+                                    <div class="course-meta">
+                                        <span>Прогресс: ${purchase.completedLessons || 0} / 10 уроков</span>
+                                        <span>Куплен: ${new Date(purchase.date).toLocaleDateString()}</span>
+                                    </div>
+                                    <button class="btn btn-primary">Продолжить обучение</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            },
+            
+            handleLogin: function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                const user = DB.findUser(email, password);
+                if (user) {
+                    DB.setCurrentUser(user);
+                    this.currentUser = user;
+                    this.renderUserMenu();
+                    closeModal('loginModal');
+                    showAlert('Успешный вход!', 'success');
+                    
+                    // Show admin panel if admin
+                    if (user.role === 'admin') {
+                        document.getElementById('adminPanel').style.display = 'block';
+                    }
+                } else {
+                    showAlert('Неверный email или пароль', 'error');
+                }
+            },
+            
+            handleRegister: function(e) {
+                e.preventDefault();
+                const name = document.getElementById('registerName').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('registerConfirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    showAlert('Пароли не совпадают', 'error');
+                    return;
+                }
+                
+                const users = DB.getUsers();
+                if (users.find(u => u.email === email)) {
+                    showAlert('Пользователь с таким email уже существует', 'error');
+                    return;
+                }
+                
+                const user = DB.addUser({ name, email, password });
+                DB.setCurrentUser(user);
+                this.currentUser = user;
+                this.renderUserMenu();
+                closeModal('registerModal');
+                showAlert('Регистрация успешна!', 'success');
+            },
+            
+            logout: function() {
+                DB.setCurrentUser(null);
+                this.currentUser = null;
+                this.renderUserMenu();
+                this.showPage('home');
+                document.getElementById('adminPanel').style.display = 'none';
+                showAlert('Вы вышли из системы', 'success');
+            },
+            
+            buyCourse: function(courseId) {
+                if (!this.currentUser) {
+                    showModal('loginModal');
+                    return;
+                }
+                
+                const course = DB.getCourses().find(c => c.id === courseId);
+                if (!course) return;
+                
+                // Check if already purchased
+                const purchases = DB.getUserPurchases(this.currentUser.id);
+                if (purchases.some(p => p.courseId === courseId)) {
+                    showAlert('Вы уже приобрели этот курс', 'error');
+                    return;
+                }
+                
+                // Add purchase
+                DB.addPurchase({
+                    userId: this.currentUser.id,
+                    courseId: courseId,
+                    price: course.price,
+                    completedLessons: 0
+                });
+                
+                showAlert(`Курс "${course.title}" успешно приобретен!`, 'success');
+                this.renderCourses();
+                
+                // If on dashboard, update it
+                if (this.currentPage === 'dashboard') {
+                    this.renderDashboard();
+                }
+            },
+            
+            handleAddCourse: function(e) {
+                e.preventDefault();
+                const course = {
+                    title: document.getElementById('courseTitle').value,
+                    description: document.getElementById('courseDescription').value,
+                    price: parseInt(document.getElementById('coursePrice').value),
+                    duration: parseInt(document.getElementById('courseDuration').value),
+                    image: document.getElementById('courseImage').value,
+                    category: document.getElementById('courseCategory').value
+                };
+                
+                DB.addCourse(course);
+                closeModal('addCourseModal');
+                this.renderCourses();
+                this.renderFeaturedCourses();
+                showAlert('Курс успешно добавлен!', 'success');
+                e.target.reset();
+            },
+            
+            editCourse: function(courseId) {
+                const course = DB.getCourses().find(c => c.id === courseId);
+                if (!course) return;
+                
+                document.getElementById('editCourseId').value = course.id;
+                document.getElementById('editCourseTitle').value = course.title;
+                document.getElementById('editCourseDescription').value = course.description;
+                document.getElementById('editCoursePrice').value = course.price;
+                document.getElementById('editCourseDuration').value = course.duration;
+                document.getElementById('editCourseImage').value = course.image;
+                document.getElementById('editCourseCategory').value = course.category;
+                
+                showModal('editCourseModal');
+            },
+            
+            handleEditCourse: function(e) {
+                e.preventDefault();
+                const course = {
+                    id: document.getElementById('editCourseId').value,
+                    title: document.getElementById('editCourseTitle').value,
+                    description: document.getElementById('editCourseDescription').value,
+                    price: parseInt(document.getElementById('editCoursePrice').value),
+                    duration: parseInt(document.getElementById('editCourseDuration').value),
+                    image: document.getElementById('editCourseImage').value,
+                    category: document.getElementById('editCourseCategory').value
+                };
+                
+                if (DB.updateCourse(course)) {
+                    closeModal('editCourseModal');
+                    this.renderCourses();
+                    this.renderFeaturedCourses();
+                    showAlert('Курс успешно обновлен!', 'success');
+                }
+            },
+            
+            deleteCourse: function() {
+                const courseId = document.getElementById('editCourseId').value;
+                if (DB.deleteCourse(courseId)) {
+                    closeModal('editCourseModal');
+                    this.renderCourses();
+                    this.renderFeaturedCourses();
+                    showAlert('Курс успешно удален!', 'success');
+                }
+            }
+        };
+
+        // Utility Functions
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showAlert(message, type) {
+            // Remove existing alerts
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+            
+            // Create new alert
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alert.style.position = 'fixed';
+            alert.style.top = '20px';
+            alert.style.right = '20px';
+            alert.style.zIndex = '3000';
+            alert.style.minWidth = '300px';
+            
+            document.body.appendChild(alert);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                alert.remove();
+            }, 3000);
+        }
+
+        // Global functions for HTML onclick
+        function showPage(page) {
+            App.showPage(page);
+        }
+
+        function deleteCourse() {
+            App.deleteCourse();
+        }
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            App.init();
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
